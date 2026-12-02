@@ -1,80 +1,59 @@
-# NexSpend AI – System Design Case Study
+# NexSpend AI – System Design & Scalability Case Study
 
-## 1. Project Overview
+A practical System Design case study based on NexSpend AI, an existing mobile expense-tracking application.
 
-NexSpend AI is an expense-tracking application designed to help users manage their personal finances, track expenses, monitor budgets, and understand their spending habits.
+This repository documents the current application architecture, identifies potential scalability challenges, and proposes a future architecture designed for improved performance, reliability, and maintainability.
 
-This repository presents a System Design case study based on the existing NexSpend AI application.
+> **Important:** This repository is a System Design case study. It distinguishes the verified existing implementation (AS-IS) from proposed architectural improvements (TO-BE).
 
-The objective is to analyze its current architecture and design a more scalable, reliable, secure, and maintainable architecture for future growth.
+## Project Overview
 
-**This is a System Design documentation project, not a second application.**
+NexSpend AI is a mobile expense-tracking application that helps users manage their personal finances.
 
-## 2. Project Objectives
+This case study explores how its architecture can evolve as the application grows.
 
-- Analyze the existing application architecture.
-- Understand frontend, backend, and database interactions.
-- Design High-Level Design (HLD) and Low-Level Design (LLD).
-- Create a structured PostgreSQL database design.
-- Define REST API contracts.
-- Explore scalability and performance strategies.
-- Design authentication and security mechanisms.
-- Analyze system failures and recovery strategies.
-- Document architectural decisions and trade-offs.
+### Technology Stack
 
-## 3. Technology Stack
+| Area | Technology |
+|---|---|
+| Mobile Application | React Native |
+| Framework | Expo |
+| Programming Language | JavaScript |
+| Current Local Storage | AsyncStorage |
+| Proposed Primary Database | PostgreSQL |
+| Authentication | Existing Authentication Service |
+| API Design | REST |
+| Architecture Diagrams | Mermaid |
+| Documentation | Markdown |
 
-| Component             | Technology                      |
-| --------------------- | ------------------------------- |
-| Mobile Application    | React Native                    |
-| Framework             | Expo                            |
-| Programming Language  | JavaScript                      |
-| Database              | PostgreSQL                      |
-| Authentication        | Existing authentication service |
-| System Design         | HLD, LLD                        |
-| API Architecture      | REST API                        |
-| Architecture Diagrams | Mermaid                         |
+## Architecture Scope
 
-PostgreSQL is the primary database technology used for the proposed database design in this case study.
+### AS-IS: Current Architecture
 
-## 4. System Design Scope
+The reviewed implementation follows a client-centric, local-first architecture.
 
-This case study is divided into two architectural stages.
+- React Native mobile application.
+- AsyncStorage for core application data.
+- Local analytics processing.
+- Existing authentication service.
+- PostgreSQL-backed cloud backup snapshots.
 
-### AS-IS: Existing Architecture
+### TO-BE: Proposed Architecture
 
-Analysis of the currently implemented NexSpend AI application, including its client-side data management, authentication, local analytics, and cloud backup capabilities.
+The proposed architecture explores:
 
-### TO-BE: Proposed Scalable Architecture
+- Load Balancer.
+- API Gateway.
+- Logical backend service modules.
+- PostgreSQL as the primary database.
+- Redis caching.
+- Message Queue.
+- Background Workers.
+- Reliable synchronization and idempotent APIs.
 
-A future architecture designed to support:
+These proposed components are not claimed to be deployed in the current application.
 
-- Centralized transaction management.
-- PostgreSQL-based persistent storage.
-- REST API services.
-- Caching strategies.
-- Load balancing.
-- Background processing.
-- Improved reliability and security.
-- Horizontal scalability.
-
-**Note:** Proposed components represent architectural recommendations. They should not be interpreted as features already deployed in the existing application.
-
-## 5. Core System Design Concepts
-
-| Area                | Topics                                |
-| ------------------- | ------------------------------------- |
-| Architecture        | HLD, LLD, Component Design            |
-| Database            | PostgreSQL, Indexing, Relationships   |
-| API Design          | REST APIs, Request/Response Contracts |
-| Scalability         | Horizontal Scaling, Load Balancing    |
-| Performance         | Caching, Database Optimization        |
-| Reliability         | Fault Tolerance, Failure Recovery     |
-| Security            | Authentication, Authorization         |
-| Distributed Systems | Message Queues, Idempotency           |
-| Planning            | Capacity Estimation, Trade-offs       |
-
-## 6. Repository Structure
+## Repository Structure
 
 ```text
 NexSpendAI-System-Design/
@@ -85,52 +64,103 @@ NexSpendAI-System-Design/
 │   ├── current-state-review.md
 │   ├── hld-and-flows.md
 │   ├── lld-and-api-contracts.md
-│   └── security-and-reliability.md
+│   ├── security-and-reliability.md
+│   └── interview-walkthrough.md
 │
 ├── diagrams/
 │   ├── current-architecture.mmd
 │   └── proposed-architecture.mmd
+│
+├── schemas/
+│   └── proposed-postgresql-schema.sql
 │
 ├── decisions/
 │   ├── ADR-001-local-first-cloud-backed-data.md
 │   ├── ADR-002-idempotent-writes.md
 │   └── ADR-003-cache-and-queue.md
 │
-├── schemas/
-│   └── proposed-postgresql-schema.sql
-│
-├── planning/
-│   ├── capacity-estimation.md
-│   ├── failure-mode-analysis.md
-│   └── implementation-roadmap.md
-│
-├── case-study/
-│   └── NexSpendAI_System_Design_Case_Study.pdf
-│
-└── LINKEDIN_POST.md
+└── planning/
+    ├── capacity-estimation.md
+    ├── failure-mode-analysis.md
+    └── implementation-roadmap.md
 ```
 
-## 7. Expected Learning Outcomes
+## Documentation Guide
 
-Through this project, the goal is to demonstrate practical understanding of:
+| Document | Description |
+|---|---|
+| [Current State Review](docs/current-state-review.md) | Analysis of the existing application |
+| [HLD and System Flows](docs/hld-and-flows.md) | High-Level Design and architecture flows |
+| [LLD and API Contracts](docs/lld-and-api-contracts.md) | Low-Level Design and REST API specifications |
+| [Security and Reliability](docs/security-and-reliability.md) | Proposed security and reliability strategies |
+| [Interview Walkthrough](docs/interview-walkthrough.md) | Explaining the project in interviews |
 
-- Designing real-world software architecture.
-- Converting application requirements into system components.
-- Making database and API design decisions.
-- Identifying scalability bottlenecks.
-- Evaluating architectural trade-offs.
-- Planning reliable and maintainable systems.
+## Architecture Diagrams
 
-## 8. Project Information
+- [Current Architecture](diagrams/current-architecture.mmd)
+- [Proposed Scalable Architecture](diagrams/proposed-architecture.mmd)
+
+## Database Design
+
+[View Proposed PostgreSQL Schema](schemas/proposed-postgresql-schema.sql)
+
+The proposed schema includes users, categories, transactions, budgets, savings goals, notifications, and idempotency keys.
+
+## Architecture Decision Records
+
+1. [ADR-001: Local-First and Cloud-Backed Data Architecture](decisions/ADR-001-local-first-cloud-backed-data.md)
+2. [ADR-002: Idempotent API Writes](decisions/ADR-002-idempotent-writes.md)
+3. [ADR-003: Caching and Asynchronous Processing](decisions/ADR-003-cache-and-queue.md)
+
+## Capacity and Reliability Planning
+
+- [Capacity Estimation](planning/capacity-estimation.md)
+- [Failure Mode Analysis](planning/failure-mode-analysis.md)
+- [Implementation Roadmap](planning/implementation-roadmap.md)
+
+## Key System Design Concepts Covered
+
+- High-Level Design (HLD).
+- Low-Level Design (LLD).
+- REST API Design.
+- Relational Database Design.
+- PostgreSQL Schema and Indexing.
+- Authentication and Authorization.
+- Horizontal and Vertical Scaling.
+- Redis Caching.
+- Message Queues.
+- Idempotency.
+- Offline Synchronization.
+- Failure Handling.
+- Capacity Estimation.
+- Reliability and Recovery.
+- Architecture Decision Records (ADR).
+
+## Learning Outcomes
+
+Through this case study, I explored:
+
+- How to evaluate an existing application's architecture.
+- How to identify architectural limitations.
+- How to design scalable backend components.
+- How to model relational data using PostgreSQL.
+- How to design reliable APIs.
+- How to estimate application capacity.
+- How to evaluate architectural trade-offs.
+- How to plan incremental system evolution.
+
+## Project Scope and Accuracy
+
+This repository contains architecture analysis and proposed design documentation.
+
+It does not claim that the proposed backend, Redis, load balancer, message queue, or horizontal scaling infrastructure is already implemented.
+
+Capacity estimates are illustrative assumptions and not measured production metrics.
+
+## Author
+
+Harshwardhan Misal
 
 **Project:** NexSpend AI – System Design Case Study
 
-**Category:** Software Architecture & System Design
-
-**Focus:** Architecture Analysis and Scalable System Design
-
-**Repository Owner:** Harsh Misal
-
----
-
-*This repository documents the analysis of an existing application and a proposed future architecture. Implementation claims are limited to features verified in the available source code.*
+**GitHub:** [NexSpendAI-System-Design](https://github.com/harshmisal07/NexSpendAI-System-Design)
