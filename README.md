@@ -164,3 +164,9 @@ Harshwardhan Misal
 **Project:** NexSpend AI – System Design Case Study
 
 **GitHub:** [NexSpendAI-System-Design](https://github.com/harshmisal07/NexSpendAI-System-Design)
+## 📄 Complete System Design Case Study
+
+Download or view the complete NexSpend AI System Design documentation.
+
+- [📥 Download System Design Case Study (PDF)](./NexSpendAI_System_Design_Case_Study.pdf)
+- [📘 View Complete Markdown Documentation](./NexSpendAI-System-Design-Complete.md)
