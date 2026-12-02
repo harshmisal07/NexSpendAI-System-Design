@@ -1,0 +1,53 @@
+flowchart TD
+    USER[User]
+
+    subgraph CLIENT["Client Layer"]
+        APP[React Native Mobile App]
+    end
+
+    subgraph TRAFFIC["Traffic Management Layer"]
+        LB[Load Balancer]
+        GW[API Gateway]
+    end
+
+    subgraph SERVICES["Application Layer"]
+        AUTH[Authentication Module]
+        TS[Transaction Service]
+        BS[Budget Service]
+        SS[Savings Goal Service]
+        AS[Analytics Service]
+    end
+
+    subgraph DATA["Data Layer"]
+        DB[(PostgreSQL)]
+        REDIS[(Redis Cache)]
+    end
+
+    subgraph ASYNC["Background Processing"]
+        MQ[Message Queue]
+        WORKER[Background Workers]
+    end
+
+    USER --> APP
+    APP --> LB
+    LB --> GW
+
+    GW --> AUTH
+    GW --> TS
+    GW --> BS
+    GW --> SS
+    GW --> AS
+
+    AUTH --> DB
+    TS --> DB
+    BS --> DB
+    SS --> DB
+    AS --> DB
+
+    TS <--> REDIS
+    AS <--> REDIS
+
+    TS --> MQ
+    BS --> MQ
+    MQ --> WORKER
+    WORKER --> DB
