@@ -1,0 +1,26 @@
+flowchart TD
+    U[User]
+
+    subgraph CLIENT["Mobile Application - React Native + Expo"]
+        UI[User Interface]
+        LOGIC[Application Logic]
+        STORAGE[(AsyncStorage)]
+        ANALYTICS[Local Analytics]
+    end
+
+    subgraph CLOUD["Cloud Services"]
+        AUTH[Authentication Service]
+        BACKUP[Cloud Backup Service]
+        DB[(PostgreSQL)]
+    end
+
+    U --> UI
+    UI --> LOGIC
+
+    LOGIC <--> STORAGE
+    LOGIC --> ANALYTICS
+    ANALYTICS --> UI
+
+    LOGIC <--> AUTH
+    LOGIC --> BACKUP
+    BACKUP <--> DB
